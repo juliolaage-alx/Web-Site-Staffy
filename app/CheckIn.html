@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Turno de hoje · Staffy</title><link rel="icon" href="marca/staffy-favicon.svg"><link rel="stylesheet" href="staffy.css"><script src="staffy.js" defer></script></head>
+<body>
+<main class="tela">
+  <header class="topo">
+    <a class="ib branco" href="MeusTrabalhos.html" aria-label="Voltar"><i data-i="voltar"></i></a>
+    <div class="col centro flex1"><span class="titulo">Turno de hoje</span><span class="caption muted">Bistrô Sabor da Casa · Garçom · 18h–00h</span></div>
+    <a class="ib branco" href="Chat.html" aria-label="Conversar com a casa"><i data-i="chat"></i></a>
+  </header>
+
+  <div class="seg fundo" role="tablist" aria-label="Momento do turno (demonstração)">
+    <button role="tab" aria-selected="true" data-grupo="fase" data-mostra="antes">Chegada</button>
+    <button role="tab" aria-selected="false" data-grupo="fase" data-mostra="durante">Trabalhando</button>
+    <button role="tab" aria-selected="false" data-grupo="fase" data-mostra="sem">Sem leitura</button>
+  </div>
+
+  <section id="antes" data-painel="fase" class="pilha">
+    <div class="camera" aria-label="Câmera para ler o QR Code">
+      <span class="moldura"></span>
+      <span class="dica">Aponte para o QR Code no celular do responsável</span>
+    </div>
+    <div class="card">
+      <h1 class="h2">Leia o QR Code da casa ao chegar</h1>
+      <p class="small muted">Peça para o responsável mostrar o código no celular dele. É a prova de que você chegou.</p>
+      <button class="btn acao"><i data-i="qr"></i>Ler QR Code de entrada</button>
+      <button class="btn suave"><i data-i="pino"></i>Estou a até 200 m do local</button>
+    </div>
+  </section>
+
+  <section id="durante" data-painel="fase" class="pilha oculto">
+    <div class="card lg">
+      <div class="linha-h"><span class="ib ok"><i data-i="check"></i></span><div class="col"><span class="h3">Entrada registrada às 16h58</span><span class="small muted">Lida pelo QR Code</span></div></div>
+      <div class="divisor"></div>
+      <h1 class="h2">Ao terminar, leia o QR Code de saída</h1>
+      <p class="small muted">Leu o código de saída, o pagamento cai na hora no seu Pix.</p>
+      <a class="btn acao" href="PagamentoLiberado.html"><i data-i="qr"></i>Ler QR Code de saída</a>
+      <button class="btn suave" data-troca="durante,sem">Não consegui ler o código de saída</button>
+    </div>
+  </section>
+
+  <section id="sem" data-painel="fase" class="pilha oculto">
+    <div class="card lg">
+      <div class="linha-h"><span class="ib urg"><i data-i="relogio"></i></span><span class="h3">Aguardando a casa confirmar</span></div>
+      <p class="small muted">Pedimos para o Bistrô confirmar que você finalizou o turno. Se ele não responder em 24 horas, o pagamento é liberado.</p>
+      <div class="bloco">
+        <span class="rot">Seu tempo no local já está registrado</span>
+        <div class="linha-h entre"><span class="h2 num">5h52 de 6h</span><span class="tag ok">98%</span></div>
+        <div class="trilho ok"><span style="width: 98%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="h3">Linha do turno</h2>
+    <div class="passos">
+      <div class="passo atual"><span class="n"><i data-i="qr"></i></span><div class="col"><span class="small forte">Entrada (QR Code)</span><span class="caption muted">Chegada combinada: 17h</span></div></div>
+      <div class="passo"><span class="n"><i data-i="saida"></i></span><div class="col"><span class="small forte">Saída (QR Code)</span><span class="caption muted">Ao terminar, por volta de 00h</span></div></div>
+      <div class="passo"><span class="n"><i data-i="raio"></i></span><div class="col"><span class="small forte">Pagamento</span><span class="caption muted">Na hora, via Pix, ao ler a saída</span></div></div>
+    </div>
+  </section>
+
+  <section class="card" style="gap: 12px">
+    <div class="linha-h"><span class="ib erro"><i data-i="sirene"></i></span><div class="col"><span class="h3">Emergência</span><span class="small muted">Avisamos seu contato de confiança por SMS com sua localização e abrimos um atendimento prioritário.</span></div></div>
+    <button class="btn emergencia" data-troca="emerg">Acionar emergência</button>
+    <div id="emerg" class="bloco oculto" role="alert">
+      <span class="small forte">Avisamos seu contato de confiança e abrimos um atendimento prioritário.</span>
+      <span class="small muted">Se precisar, ligue agora:</span>
+    </div>
+    <div class="grade3">
+      <a class="btn suave sm" href="tel:190" style="width: 100%">190 Polícia</a>
+      <a class="btn suave sm" href="tel:192" style="width: 100%">192 SAMU</a>
+      <a class="btn suave sm" href="tel:193" style="width: 100%">193 Bomb.</a>
+    </div>
+    <button class="btn suave" aria-pressed="false"><i data-i="pino"></i>Compartilhar local com meu contato</button>
+  </section>
+
+  <p class="nota-rodape"><i data-i="pino"></i><span>Durante o turno registramos sua localização para comprovar o tempo no local. Ela só é usada se houver discordância e é apagada em 90 dias.</span></p>
+</main>
+</body>
+</html>

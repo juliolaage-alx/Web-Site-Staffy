@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Início · Staffy</title><link rel="icon" href="marca/staffy-favicon.svg"><link rel="stylesheet" href="staffy.css"><script src="staffy.js" defer></script></head>
+<body>
+<main class="tela com-barra">
+  <header class="topo">
+    <a class="saudacao" href="Perfil.html">
+      <span class="av branco">AS</span>
+      <span class="col"><span class="ola">Boa tarde</span><span class="nome">Ana Souza</span></span>
+    </a>
+    <a class="ib branco" href="Notificacoes.html" aria-label="Notificações, 2 não lidas"><i data-i="sino"></i><span class="ponto"></span></a>
+  </header>
+
+  <section class="card lg aura" style="gap: 10px">
+    <div class="linha-h entre"><span class="rot">Recebido esta semana</span><a class="ib vidro p" href="Carteira.html" aria-label="Abrir carteira"><i data-i="saida"></i></a></div>
+    <span class="display" style="font-size: 40px; line-height: 44px">R$ 460,00</span>
+    <span class="small" style="color: rgba(255,255,255,.85)">3 turnos · 2 casas · tudo já no seu Pix</span>
+    <div class="linha-h" style="margin-top: 6px"><span class="tag vidro"><i data-i="relogio"></i>Próximo turno: hoje, 18h</span></div>
+  </section>
+
+  <div class="linha-h">
+    <a class="campo branco flex1" href="BuscarFreelancer.html" style="padding-right: 18px"><i data-i="busca"></i><span class="corpo muted">Função, lugar ou bairro</span></a>
+    <a class="ib acao" href="BuscarFreelancer.html" aria-label="Filtros e mapa" style="width: 56px; height: 56px"><i data-i="filtro"></i></a>
+  </div>
+
+  <div class="chips-rolam" aria-label="Funções">
+    <button class="chip branco" aria-pressed="true"><i data-i="bandeja"></i>Garçom</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="panela"></i>Cozinha</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="taca"></i>Bar</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="brilho"></i>Eventos</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="vassoura"></i>Limpeza</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="chave"></i>Recepção</button>
+    <button class="chip branco" aria-pressed="false"><i data-i="entrega"></i>Entregas</button>
+  </div>
+
+  <a class="aviso" href="BuscarFreelancer.html">
+    <span class="ib urg"><i data-i="raio"></i></span>
+    <div class="flex1"><div class="t">2 vagas urgentes para hoje</div><div class="s">Diárias que começam nas próximas horas, perto de você.</div><span class="acao-link">Ver urgentes <i data-i="seta" class="p"></i></span></div>
+  </a>
+
+  <div class="linha-h entre" style="padding: 8px 4px 0"><h2 class="h2">Vagas para você</h2><a class="link small" href="BuscarFreelancer.html">Ver todas</a></div>
+  <div class="seg fundo" role="tablist" aria-label="Quando">
+    <button role="tab" aria-selected="true">Hoje</button>
+    <button role="tab" aria-selected="false">Amanhã</button>
+    <button role="tab" aria-selected="false">Semana</button>
+  </div>
+
+  <div class="pilha g8">
+    <a class="vaga" href="DetalheVaga.html" aria-label="Garçom, hoje das 18h às 00h, Bistrô Sabor da Casa, a 1,2 km, R$ 160, urgente">
+      <div class="linha-h entre"><span class="fn"><i data-i="bandeja"></i></span><span class="tag urg">Urgente</span></div>
+      <div class="base">
+        <div class="col"><span class="t">Garçom · 18h–00h</span><span class="s">Bistrô Sabor da Casa · 1,2 km · <span class="nota"><i data-i="estrela"></i>4,7</span></span></div>
+        <span class="valor">R$ 160</span>
+      </div>
+    </a>
+    <a class="vaga" href="DetalheVaga.html" aria-label="Auxiliar de cozinha, hoje das 11h às 19h, Restaurante Mineiro Bom, a 7,6 km, R$ 150, urgente">
+      <div class="linha-h entre"><span class="fn"><i data-i="panela"></i></span><span class="tag urg">Urgente</span></div>
+      <div class="base">
+        <div class="col"><span class="t">Auxiliar de cozinha · 11h–19h</span><span class="s">Restaurante Mineiro Bom · 7,6 km · <span class="nota"><i data-i="estrela"></i>4,8</span></span></div>
+        <span class="valor">R$ 150</span>
+      </div>
+    </a>
+    <a class="vaga" href="DetalheVaga.html" aria-label="Recepcionista, domingo das 7h às 15h, Hotel Jardim, a 5 km, R$ 150, casa aprova">
+      <div class="linha-h entre"><span class="fn"><i data-i="chave"></i></span><span class="tag info">Casa aprova</span></div>
+      <div class="base">
+        <div class="col"><span class="t">Recepcionista · dom, 7h–15h</span><span class="s">Hotel Jardim · 5,0 km · <span class="nota"><i data-i="estrela"></i>4,6</span></span></div>
+        <span class="valor">R$ 150</span>
+      </div>
+    </a>
+  </div>
+
+  <a class="card lg" href="DetalheEvento.html" style="gap: 12px">
+    <div class="linha-h entre"><span class="ib acao"><i data-i="brilho"></i></span><span class="tag info">Evento · 5 dias</span></div>
+    <div class="col"><span class="h3">Exposição do Mangalarga Marchador</span><span class="small muted">Tratador(a) · 03 a 07/11 · com hospedagem · carteira temporária</span></div>
+    <div class="linha-h entre"><span class="small muted">R$ 140 por dia + direitos</span><span class="valor">R$ 700</span></div>
+  </a>
+
+  <nav class="barra" data-perfil="free" data-ativo="inicio"></nav>
+</main>
+</body>
+</html>

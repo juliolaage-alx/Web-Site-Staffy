@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staffy — trabalho extra perto de você, com regras claras</title>
+<meta name="claude:search" content="Site institucional da Staffy, marketplace de trabalho extra que liga bares, restaurantes, buffets e hotéis a freelancers da região. Explica como funciona para casas e freelancers, o pagamento por Pix, segurança, LGPD e formalização, com perguntas frequentes. Visual de fintech calma: fundo cinza, cartões brancos arredondados e gradiente azul. Landing page, página institucional.">
+<meta name="description" content="A Staffy liga bares, restaurantes, buffets e hotéis a freelancers da região, num raio de 15 km. Valor combinado antes, entrada por QR Code e pagamento por Pix ao fim do turno.">
+<link rel="icon" type="image/svg+xml" href="assets/staffy-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pre');setTimeout(()=>document.documentElement.classList.remove('pre'),2500)}
+</script>
+<style>
+/* Tokens Staffy 2.0 (mesmos valores de .claude/skills/staffy-design-system/assets/tokens.css) */
+:root{
+  --azul:#015EF7; --azul-profundo:#0B44B8; --tinta:#0B0D12;
+  --verde-fundo:#DCFAE6; --verde-texto:#085D3A; --verde:#17B26A;
+  --ambar-fundo:#FEF0C7; --ambar-texto:#7A2E0E;
+  --bg:#EDF0F4; --card:#FFFFFF; --text:#0B0D12; --muted:#60687A; --line:#E6E9EF; --chip:#F2F4F7;
+  --action:#0B0D12; --on-action:#FFFFFF; --link:#015EF7;
+  --aura: radial-gradient(55% 70% at 18% 18%, #9FD8FF 0, transparent 62%),
+          radial-gradient(60% 70% at 88% 24%, #015EF7 0, transparent 66%),
+          radial-gradient(70% 60% at 55% 105%, #0B44B8 0, transparent 70%),
+          radial-gradient(45% 45% at 8% 92%, #D6ECFF 0, transparent 70%), #3D86FF;
+  --font:'Plus Jakarta Sans', system-ui, sans-serif;
+  --r-chip:12px; --r-tile:20px; --r-card:24px; --r-card-lg:28px; --r-pill:999px;
+  --shadow-float:0 30px 60px -30px rgba(4,20,60,.6);
+  --focus:0 0 0 3px rgba(1,94,247,.3);
+  --wrap:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){ --bg:#07090D; --card:#12161E; --text:#F1F4F9; --muted:#8D97AB; --line:#1E2430; --chip:#1A1F29; --action:#FFFFFF; --on-action:#0B0D12; --link:#7FB0FF; }
+}
+:root[data-theme=dark]{ --bg:#07090D; --card:#12161E; --text:#F1F4F9; --muted:#8D97AB; --line:#1E2430; --chip:#1A1F29; --action:#FFFFFF; --on-action:#0B0D12; --link:#7FB0FF; }
+*{box-sizing:border-box; min-width:0}
+body{overflow-x:clip}
+html{scroll-behavior:smooth; scroll-padding-top:88px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+body{margin:0; background:var(--bg); color:var(--text); font:500 16px/1.55 var(--font); -webkit-font-smoothing:antialiased}
+a{color:var(--link); text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:none; box-shadow:var(--focus); border-radius:var(--r-chip)}
+img{display:block; max-width:100%}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 20px}
+h1,h2,h3{font-weight:600; letter-spacing:-.035em; margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* Botões */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:52px; padding:0 24px;
+  border-radius:var(--r-pill); font:600 15px/1 var(--font); border:0; cursor:pointer; white-space:nowrap; transition:transform .15s ease, opacity .15s ease}
+.btn:hover{text-decoration:none; transform:translateY(-1px)}
+.btn-tinta{background:var(--action); color:var(--on-action)}
+.btn-azul{background:var(--azul); color:#fff}
+.btn-claro{background:var(--card); color:var(--text)}
+.btn-vidro{background:rgba(255,255,255,.18); color:#fff; backdrop-filter:blur(8px)}
+.btn-sm{height:44px; padding:0 18px; font-size:14px}
+
+/* Etiquetas */
+.tag{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:var(--r-pill); font:600 13px/1.2 var(--font); background:var(--chip); color:var(--text)}
+.tag-verde{background:var(--verde-fundo); color:var(--verde-texto)}
+.tag-ambar{background:var(--ambar-fundo); color:var(--ambar-texto); font:700 11px/14px var(--font); letter-spacing:.04em}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--verde)}
+
+/* Ícone em círculo */
+.ico{width:44px; height:44px; border-radius:50%; background:var(--chip); display:grid; place-items:center; flex:none; color:var(--text)}
+.ico svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ico-tinta{background:var(--action); color:var(--on-action)}
+
+/* Cabeçalho */
+header{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px)}
+.nav{display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px}
+.logo img{height:36px; width:auto}
+.logo .branco{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme=light]) .logo .azul{display:none} :root:not([data-theme=light]) .logo .branco{display:block} }
+:root[data-theme=dark] .logo .azul{display:none} :root[data-theme=dark] .logo .branco{display:block}
+.nav-links{display:flex; gap:4px; list-style:none; margin:0; padding:0}
+.nav-links a{display:block; padding:10px 14px; border-radius:var(--r-pill); color:var(--text); font:600 14px/1 var(--font)}
+.nav-links a:hover{background:var(--card); text-decoration:none}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .nav-links{display:none; position:absolute; top:72px; left:12px; right:12px; flex-direction:column; background:var(--card); border-radius:var(--r-card); padding:12px; box-shadow:var(--shadow-float)}
+  .nav-links.aberto{display:flex}
+  .nav-links a{padding:14px 16px; font-size:16px}
+  .menu-btn{display:grid; border:0; cursor:pointer}
+  .nav .btn-cta{display:none}
+}
+
+/* Seções */
+section{padding:56px 0}
+.eyebrow{font:600 13px/1 var(--font); color:var(--link); margin-bottom:14px; display:block}
+.sec-title{font-size:clamp(28px, 3.6vw, 44px); line-height:1.08; max-width:760px}
+.sec-lead{font-size:17px; color:var(--muted); max-width:640px; margin-top:14px}
+.card{background:var(--card); border-radius:var(--r-card-lg); padding:28px}
+.grid{display:grid; gap:12px}
+
+/* Hero */
+.hero{padding:24px 0 40px}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:12px; align-items:stretch}
+.hero-text{background:var(--card); border-radius:32px; padding:clamp(28px,5vw,56px); display:flex; flex-direction:column; justify-content:center}
+.hero h1{font-size:clamp(36px, 5.4vw, 64px); line-height:1.02; letter-spacing:-.04em}
+.hero h1 .real{color:var(--link)}
+.hero p.lead{font-size:18px; color:var(--muted); margin-top:20px; max-width:520px}
+.hero-ctas{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px}
+.hero-aura{background:var(--aura); border-radius:32px; position:relative; overflow:hidden; min-height:560px; display:grid; place-items:center; padding:40px 20px}
+.hero-aura .sorriso{position:absolute; width:120px; left:28px; top:28px; opacity:.95}
+.aura-nota{position:absolute; left:28px; bottom:24px; right:28px; color:#fff; font:600 13px/1.4 var(--font); opacity:.9}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .hero-aura{min-height:520px} }
+
+/* Celular com as telas reais do app (projeto-v2) */
+.phone{width:clamp(220px, 21vw, 264px); border:9px solid #0B0D12; border-radius:46px; overflow:hidden; background:#EDF0F4; box-shadow:var(--shadow-float); position:relative; z-index:1}
+.phone::before{content:""; position:absolute; top:7px; left:50%; width:30%; height:20px; margin-left:-15%; background:#0B0D12; border-radius:999px; z-index:3}
+.tela-app{position:relative; width:100%; aspect-ratio:390/844; overflow:hidden; --k:.65}
+.tela-app .pg{position:absolute; inset:0; overflow:hidden; visibility:hidden; background:#EDF0F4; will-change:transform}
+.tela-app .pg.on{visibility:visible}
+.tela-app iframe{position:absolute; top:0; left:0; width:390px; height:844px; border:0; transform-origin:0 0; transform:scale(var(--k)); pointer-events:none}
+.toque{position:absolute; left:0; top:0; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; background:rgba(11,13,18,.22); border:2px solid rgba(255,255,255,.95); box-shadow:0 6px 16px rgba(4,20,60,.35); opacity:0; z-index:4; pointer-events:none}
+.toque i{position:absolute; inset:-2px; border-radius:50%; border:2px solid #fff; opacity:0}
+.push{position:absolute; top:34px; left:7px; right:7px; z-index:5; display:flex; gap:9px; align-items:center; padding:9px 11px; border-radius:18px; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); box-shadow:0 14px 30px -12px rgba(4,20,60,.55); color:#0B0D12; opacity:0}
+.push-ico{width:30px; height:30px; flex:none; border-radius:9px; background:#015EF7; display:grid; place-items:center}
+.push-ico img{width:20px; height:auto}
+.push-txt{flex:1; display:flex; flex-direction:column; gap:2px}
+.push-txt b{font:600 12px/1.25 var(--font); letter-spacing:-.01em}
+.push-txt span{font:500 11px/1.3 var(--font); color:#60687A}
+.push em{font:500 11px/1 var(--font); color:#60687A; font-style:normal; align-self:flex-start}
+.etapas-app{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:18px; position:relative; z-index:1; max-width:100%}
+.etapas-app button{position:relative; overflow:hidden; border:0; cursor:pointer; height:36px; padding:0 14px; border-radius:999px; background:rgba(255,255,255,.18); color:#fff; font:600 12px/1 var(--font); backdrop-filter:blur(8px); transition:background .3s, color .3s}
+.etapas-app button[aria-selected=true]{background:#fff; color:#0B0D12}
+.etapas-app button i{position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--azul); transform-origin:0 50%; transform:scaleX(0)}
+.hero-aura{flex-direction:column; display:flex; align-items:center; justify-content:center; padding:40px 20px 56px}
+
+/* Fatos */
+.fatos{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.fato{background:var(--card); border-radius:var(--r-card); padding:24px}
+.fato strong{display:block; font:600 clamp(28px,3vw,36px)/1 var(--font); letter-spacing:-.05em}
+.fato > span{display:block; margin-top:10px; color:var(--muted); font-size:14px; line-height:1.45}
+@media (max-width:900px){ .fatos{grid-template-columns:1fr 1fr} }
+
+/* Papel */
+.papel{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px}
+.lista{list-style:none; padding:0; margin:20px 0 0; display:grid; gap:14px}
+.lista li{display:flex; gap:12px; align-items:flex-start; font-size:15px}
+.lista li .chk{width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center; margin-top:1px}
+.lista li .chk svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+.chk-sim{background:var(--verde-fundo); color:var(--verde-texto)}
+.chk-nao{background:var(--chip); color:var(--muted)}
+@media (max-width:800px){ .papel{grid-template-columns:1fr} }
+
+/* Como funciona */
+.seg{display:inline-flex; background:var(--card); border-radius:var(--r-pill); padding:4px; margin-top:28px}
+.seg button{height:44px; padding:0 22px; border:0; border-radius:var(--r-pill); background:transparent; color:var(--muted); font:600 14px/1 var(--font); cursor:pointer}
+.seg button[aria-selected=true]{background:var(--action); color:var(--on-action)}
+.passos{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px}
+.passo{background:var(--card); border-radius:var(--r-card); padding:24px; display:flex; flex-direction:column; gap:14px}
+.passo .num{font:600 13px/1 var(--font); color:var(--muted)}
+.passo h3{font-size:19px; line-height:1.2}
+.passo p{font-size:14px; color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:900px){ .passos{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .passos{grid-template-columns:1fr} }
+
+/* Dinheiro */
+.dinheiro{display:grid; grid-template-columns:.9fr 1.1fr; gap:12px; margin-top:32px}
+.fluxo{display:grid; gap:10px}
+.etapa{display:flex; gap:14px; align-items:center; background:var(--chip); border-radius:var(--r-tile); padding:16px}
+.etapa b{display:block; font:600 15px/1.3 var(--font)}
+.etapa small{display:block; color:var(--muted); font-size:13px; line-height:1.4; margin-top:2px}
+.aura-card{background:var(--aura); color:#fff; border-radius:var(--r-card-lg); padding:32px; display:flex; flex-direction:column; justify-content:space-between; gap:28px; min-height:360px}
+.aura-card h3{font-size:clamp(24px,2.6vw,32px); line-height:1.12}
+.aura-card p{opacity:.92; font-size:15px}
+.regras-pix{display:grid; gap:8px}
+.regras-pix div{background:rgba(255,255,255,.16); border-radius:16px; padding:14px 16px; font:500 14px/1.4 var(--font)}
+.regras-pix b{font-weight:600}
+@media (max-width:900px){ .dinheiro{grid-template-columns:1fr} }
+
+/* Segurança */
+.seg-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px}
+.seg-item{background:var(--card); border-radius:var(--r-card); padding:24px; display:flex; flex-direction:column; gap:14px}
+.seg-item h3{font-size:18px; line-height:1.25}
+.seg-item p{font-size:14px; color:var(--muted)}
+@media (max-width:900px){ .seg-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .seg-grid{grid-template-columns:1fr} }
+
+/* Formalização */
+.formal{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px}
+.formal .card h3{font-size:20px; margin:14px 0 8px}
+.formal .card p{font-size:14px; color:var(--muted)}
+@media (max-width:900px){ .formal{grid-template-columns:1fr} }
+
+/* Para quem */
+.quem{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chips span{background:var(--chip); border-radius:var(--r-chip); padding:10px 14px; font:600 14px/1 var(--font)}
+@media (max-width:800px){ .quem{grid-template-columns:1fr} }
+
+/* Perguntas */
+.faq{display:grid; gap:8px; margin-top:32px; max-width:860px}
+.faq details{background:var(--card); border-radius:var(--r-tile); padding:0 24px}
+.faq summary{list-style:none; cursor:pointer; padding:22px 0; font:600 17px/1.35 var(--font); letter-spacing:-.02em; display:flex; justify-content:space-between; gap:16px; align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .mais{width:32px; height:32px; border-radius:50%; background:var(--chip); display:grid; place-items:center; flex:none; transition:transform .2s ease}
+.faq summary .mais svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
+.faq details[open] .mais{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px; color:var(--muted); font-size:15px; max-width:720px}
+
+/* CTA final */
+.final{background:var(--aura); border-radius:32px; padding:clamp(32px,6vw,72px); color:#fff; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:end; position:relative; overflow:hidden}
+.final h2{font-size:clamp(30px,4.4vw,52px); line-height:1.04; letter-spacing:-.04em}
+.final p{margin-top:16px; font-size:17px; opacity:.92; max-width:520px}
+.final-ctas{display:flex; flex-direction:column; gap:10px; align-items:stretch}
+.final .btn-claro{background:#fff; color:#0B0D12}
+@media (max-width:800px){ .final{grid-template-columns:1fr} }
+
+/* Rodapé */
+footer{padding:48px 0 40px}
+.foot{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px}
+.foot h4{font:600 14px/1 var(--font); margin:0 0 14px}
+.foot ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.foot ul a{color:var(--muted); font-size:14px}
+.foot .logo img{height:32px}
+.aviso-legal{margin-top:36px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; line-height:1.6; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+.aviso-legal p{max-width:760px}
+@media (max-width:800px){ .foot{grid-template-columns:1fr 1fr} }
+
+/* ===== Movimento ===== */
+.pre [data-in], .pre .hero-aura, .pre header{opacity:0}
+.w{display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; margin-bottom:-.08em}
+.w > span{display:inline-block; will-change:transform}
+header{transition:transform .35s cubic-bezier(.2,.8,.2,1), background .3s}
+header.oculto{transform:translateY(-100%)}
+.progresso{position:fixed; top:0; left:0; height:3px; width:100%; background:var(--azul); transform-origin:0 50%; transform:scaleX(0); z-index:30}
+.btn{position:relative; overflow:hidden; isolation:isolate}
+.btn::after{content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; transition:opacity .2s; z-index:-1}
+.btn:hover::after{opacity:.08}
+.btn .seta{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .seta{transform:translateX(4px)}
+.card,.passo,.seg-item,.fato{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){ .passo:hover,.seg-item:hover,.fato:hover{transform:translateY(-4px)} }
+.ico{transition:background .3s, color .3s, transform .3s}
+.seg-item:hover .ico,.passo:hover .ico{transform:scale(1.08) rotate(-4deg)}
+
+/* Aura viva */
+.hero-aura,.final,.aura-card{isolation:isolate}
+.blob{position:absolute; border-radius:50%; filter:blur(40px); z-index:-1; pointer-events:none; animation:deriva 14s ease-in-out infinite alternate}
+.blob.b1{width:60%; aspect-ratio:1; background:#9FD8FF; left:-10%; top:-15%; opacity:.7}
+.blob.b2{width:55%; aspect-ratio:1; background:#0B44B8; right:-15%; bottom:-20%; opacity:.6; animation-duration:18s; animation-delay:-6s}
+.blob.b3{width:35%; aspect-ratio:1; background:#D6ECFF; left:30%; bottom:-10%; opacity:.45; animation-duration:22s; animation-delay:-3s}
+@keyframes deriva{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,6%) scale(1.12)}100%{transform:translate(-6%,10%) scale(.95)}}
+.phone{transform-style:preserve-3d; will-change:transform}
+.hero-aura{perspective:1000px}
+
+/* Contador que rola */
+.odo{display:inline-flex; align-items:flex-start; overflow:hidden; height:1em; line-height:1; vertical-align:top}
+.odo .col{display:flex; flex-direction:column; flex:none}
+.odo .col span{height:1em; line-height:1; flex:none}
+
+/* Segmentado com indicador */
+.seg{position:relative}
+.seg .ind{position:absolute; top:4px; bottom:4px; left:0; border-radius:var(--r-pill); background:var(--action); transition:transform .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1); z-index:0}
+.seg button{position:relative; z-index:1; transition:color .3s}
+.seg button[aria-selected=true]{background:transparent}
+.no-ind .seg button[aria-selected=true]{background:var(--action)}
+
+/* Trilho do pagamento */
+.fluxo{position:relative; --pad:28px}
+.trilho{position:absolute; left:calc(var(--pad, 28px) + 16px + 21px); top:50px; bottom:50px; width:2px; background:var(--line); border-radius:2px}
+.trilho i{position:absolute; inset:0; background:var(--azul); transform-origin:50% 0; transform:scaleY(0); border-radius:2px}
+.etapa{position:relative; transition:background .4s}
+.etapa .ico{position:relative; z-index:1}
+.etapa.ativa .ico{background:var(--azul); color:#fff}
+
+/* Faixa que corre */
+.faixa{padding:8px 0 40px; overflow:hidden}
+.trilha{display:flex; gap:10px; width:max-content; padding:5px 0}
+.trilha span{display:inline-flex; align-items:center; gap:10px; background:var(--card); border-radius:var(--r-pill); padding:14px 22px; font:600 clamp(16px,2vw,22px)/1 var(--font); letter-spacing:-.03em; white-space:nowrap}
+.trilha span::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--azul)}
+.trilha.alt span::before{background:var(--verde)}
+@media (prefers-reduced-motion: reduce){ .trilha{flex-wrap:wrap; width:auto; padding:5px 20px} }
+
+/* FAQ suave */
+.faq details .corpo{overflow:hidden}
+
+/* CTA flutuante no celular */
+.flutuante{position:fixed; left:16px; right:16px; bottom:16px; z-index:25; display:none; box-shadow:var(--shadow-float); transform:translateY(140%); transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.flutuante.on{transform:none}
+@media (max-width:700px){ .flutuante{display:flex} }
+
+/* ===== Celular ===== */
+.seg button{flex:1}
+@media (max-width:700px){
+  section{padding:36px 0}
+  .wrap{padding:0 14px}
+  .hero{padding:12px 0 28px}
+  .hero-text{padding:28px 22px; border-radius:28px}
+  .hero p.lead{font-size:16px; margin-top:16px}
+  .hero-ctas{margin-top:24px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hero-aura{min-height:0; padding:28px 14px 44px; border-radius:28px}
+  .phone{width:min(240px, 64vw)}
+  .aura-nota{left:20px; bottom:16px}
+  .card{padding:22px; border-radius:24px}
+  .fluxo{--pad:22px}
+  .fato{padding:18px}
+  .fato > span{font-size:13px}
+  .sec-lead{font-size:16px}
+  .papel,.dinheiro,.formal,.quem,.seg-grid{margin-top:22px}
+  .lista{gap:12px}
+  .seg{display:flex; width:100%; margin-top:20px}
+  .aura-card{padding:24px; min-height:0}
+  .final{padding:30px 22px; border-radius:28px}
+  .final-ctas .btn{white-space:normal; text-align:center; height:auto; min-height:52px; padding:14px 20px}
+  .faq details{padding:0 18px}
+  .faq summary{font-size:16px; padding:18px 0}
+  .faixa{padding:0 0 28px}
+  footer{padding:36px 0 96px}
+  .blob{animation:none}
+  .flutuante{left:14px; right:14px; bottom:calc(12px + env(safe-area-inset-bottom)); height:50px}
+  /* Cartões em carrossel lateral: menos rolagem para baixo */
+  .passos,.seg-grid,.formal{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin-left:-14px; margin-right:-14px; padding:0 14px 6px; scroll-padding:0 14px; scrollbar-width:none}
+  .passos::-webkit-scrollbar,.seg-grid::-webkit-scrollbar,.formal::-webkit-scrollbar{display:none}
+  .passos > *,.seg-grid > *,.formal > *{flex:0 0 82%; scroll-snap-align:start}
+  .pontos{display:flex; justify-content:center; gap:6px; margin-top:14px}
+}
+@media (min-width:701px){ .pontos{display:none} }
+.pontos[hidden]{display:none!important}
+.pontos i{width:6px; height:6px; border-radius:999px; background:var(--line); transition:width .3s, background .3s}
+.pontos i.on{width:20px; background:var(--action)}
+@media (max-width:360px){
+  .seg button{padding:0 10px; font-size:13px}
+  .fatos{grid-template-columns:1fr 1fr; gap:8px}
+  .fato{padding:16px}
+  .etapas-app button{padding:0 11px; font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3h-1"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M8.5 12h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 14h3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.01"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5M3 4h18l-1 5.5H4z"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </defs>
+</svg>
+
+<div class="progresso" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Staffy, início">
+      <img class="azul" src="assets/staffy-logo-azul.svg" alt="Staffy" width="58" height="36">
+      <img class="branco" src="assets/staffy-logo-branco.svg" alt="Staffy" width="58" height="36">
+    </a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#pagamento">Pagamento</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#formalizacao">Dentro da lei</a></li>
+      <li><a href="#perguntas">Perguntas</a></li>
+    </ul>
+    <div style="display:flex; gap:8px; align-items:center">
+      <a class="btn btn-tinta btn-sm btn-cta" href="#contato">Fale com a gente</a>
+      <button class="ico menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" id="menuBtn"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Trabalho extra perto de você, <span class="real">com regras claras</span> para os dois lados.</h1>
+      <p class="lead" data-in>A Staffy liga casas a freelancers da região, num raio de 15 km. O valor é combinado antes, a entrada é registrada por QR Code e o pagamento sai por Pix ao fim do turno.</p>
+      <div class="hero-ctas" data-in>
+        <a class="btn btn-azul magnet" href="#contato">Quero contratar <svg class="seta" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-claro" style="background:var(--chip)" href="#contato">Quero trabalhar</a>
+      </div>
+    </div>
+
+    <div class="hero-aura" aria-label="Exemplo de vaga no app Staffy">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+      <div class="phone" role="img" aria-label="Telas do app Staffy: início do freelancer, detalhe da vaga, entrada por QR Code e pagamento liberado por Pix">
+        <div class="tela-app">
+          <iframe src="app/HomeFreelancer.html" title="Início do freelancer" tabindex="-1" aria-hidden="true" class="on"></iframe>
+          <iframe src="app/DetalheVaga.html" title="Detalhe da vaga" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe src="app/CheckIn.html" title="Entrada por QR Code" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe src="app/PagamentoLiberado.html" title="Pagamento liberado" tabindex="-1" aria-hidden="true"></iframe>
+          <span class="toque" aria-hidden="true"><i></i></span>
+          <div class="push" aria-hidden="true"><span class="push-ico"><img src="assets/staffy-sorriso-branco.svg" alt=""></span><div class="push-txt"><b></b><span></span></div><em>agora</em></div>
+        </div>
+      </div>
+      <div class="etapas-app" role="tablist" aria-label="Telas do app">
+        <button role="tab" aria-selected="true"><i></i>Encontre a vaga</button>
+        <button role="tab" aria-selected="false"><i></i>Veja o combinado</button>
+        <button role="tab" aria-selected="false"><i></i>Entrada por QR</button>
+        <button role="tab" aria-selected="false"><i></i>Pix ao fim</button>
+      </div>
+      <p class="aura-nota">Telas ilustrativas do app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FATOS -->
+<section style="padding-top:0">
+  <div class="wrap fatos">
+    <div class="fato"><strong><span class="odo" data-n="15">15</span> km</strong><span>Vagas e freelancers do seu bairro e arredores, não do país inteiro.</span></div>
+    <div class="fato"><strong><span class="odo" data-n="5">5</span>%</strong><span>Taxa da casa sobre o turno. O freelancer não paga taxa à Staffy.</span></div>
+    <div class="fato"><strong>Pix</strong><span>Pagamento liberado na saída, direto na chave do próprio freelancer.</span></div>
+    <div class="fato"><strong>Seguro</strong><span>Seguro de acidentes pessoais em todo turno.</span></div>
+  </div>
+</section>
+
+<!-- Papel da Staffy -->
+<section id="quem-somos">
+  <div class="wrap">
+    <span class="eyebrow">Quem somos</span>
+    <h2 class="sec-title">Uma plataforma de intermediação. Transparente sobre o que faz e o que não faz.</h2>
+    <p class="sec-lead">A Staffy aproxima quem precisa de alguém para hoje de quem quer trabalho extra no próprio horário. A contratação de cada turno é entre a casa e o freelancer. Nós cuidamos para que o combinado seja claro e cumprido.</p>
+
+    <div class="papel">
+      <div class="card">
+        <span class="ico ico-tinta"><svg><use href="#i-check"/></svg></span>
+        <h3 style="font-size:22px; margin-top:18px">O que a Staffy faz</h3>
+        <ul class="lista">
+          <li><span class="chk chk-sim"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Mostra vagas e freelancers num raio de 15 km.</li>
+          <li><span class="chk chk-sim"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Deixa trabalho, horário, dress code e valor visíveis antes do aceite.</li>
+          <li><span class="chk chk-sim"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Registra entrada e saída por QR Code ou localização.</li>
+          <li><span class="chk chk-sim"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Orquestra o pagamento por Pix e a emissão dos documentos fiscais.</li>
+          <li><span class="chk chk-sim"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Faz a mediação quando algo sai diferente do combinado.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="ico"><svg><use href="#i-x"/></svg></span>
+        <h3 style="font-size:22px; margin-top:18px">O que a Staffy não faz</h3>
+        <ul class="lista">
+          <li><span class="chk chk-nao"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></span>Não define o valor do turno: quem define é a casa.</li>
+          <li><span class="chk chk-nao"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></span>Não cobra taxa do freelancer.</li>
+          <li><span class="chk chk-nao"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></span>Não guarda dinheiro em conta própria.</li>
+          <li><span class="chk chk-nao"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></span>Não bloqueia nem esconde ninguém de forma automática.</li>
+          <li><span class="chk chk-nao"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></span>Não guarda selfie nem foto de documento nos próprios servidores.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap">
+    <span class="eyebrow">Como funciona</span>
+    <h2 class="sec-title">Do anúncio ao Pix, em quatro passos.</h2>
+    <div class="seg" role="tablist" aria-label="Escolha o seu perfil">
+      <span class="ind" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" aria-controls="p-casa" id="t-casa">Para casas</button>
+      <button role="tab" aria-selected="false" aria-controls="p-free" id="t-free">Para freelancers</button>
+    </div>
+
+    <div class="passos" id="p-casa" role="tabpanel" aria-labelledby="t-casa">
+      <div class="passo"><span class="ico ico-tinta"><svg><use href="#i-store"/></svg></span><span class="num">1</span><h3>Publique a vaga</h3><p>Função, data, horário, dress code e o valor que a sua casa define.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-user"/></svg></span><span class="num">2</span><h3>Receba candidatos da região</h3><p>Freelancers com identidade verificada, a até 15 km. Contrate direto ou aprove um a um.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-qr"/></svg></span><span class="num">3</span><h3>Turno registrado</h3><p>Entrada e saída pelo QR Code da casa, que muda a cada 30 segundos.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-pix"/></svg></span><span class="num">4</span><h3>Pagamento e nota</h3><p>O valor reservado é liberado por Pix. Os documentos fiscais ficam prontos para a contabilidade.</p></div>
+    </div>
+
+    <div class="passos" id="p-free" role="tabpanel" aria-labelledby="t-free" hidden>
+      <div class="passo"><span class="ico ico-tinta"><svg><use href="#i-id"/></svg></span><span class="num">1</span><h3>Cadastre-se pelo celular</h3><p>Código por SMS, sem senha para decorar. A identidade é verificada por um parceiro especializado.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-pin"/></svg></span><span class="num">2</span><h3>Veja vagas perto de você</h3><p>Garçom, bar, cozinha, limpeza, recepção e eventos, num raio de 15 km.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-doc"/></svg></span><span class="num">3</span><h3>Aceite o combinado</h3><p>Trabalho, horário, dress code e quanto você recebe aparecem antes de se candidatar.</p></div>
+      <div class="passo"><span class="ico"><svg><use href="#i-pix"/></svg></span><span class="num">4</span><h3>Receba por Pix</h3><p>Leia o QR Code de saída e o valor é liberado para a sua chave Pix.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="pagamento">
+  <div class="wrap">
+    <span class="eyebrow">Pagamento</span>
+    <h2 class="sec-title">O dinheiro fica reservado antes do turno e é liberado na saída.</h2>
+    <p class="sec-lead">Quem trabalha sabe que vai receber. Quem contrata sabe que só paga pelo turno feito.</p>
+
+    <div class="dinheiro">
+      <div class="card fluxo">
+        <div class="trilho" aria-hidden="true"><i></i></div>
+        <div class="etapa"><span class="ico ico-tinta"><svg><use href="#i-store"/></svg></span><div><b>A casa deposita na própria subconta</b><small>Num parceiro de pagamentos autorizado pelo Banco Central.</small></div></div>
+        <div class="etapa"><span class="ico"><svg><use href="#i-lock"/></svg></span><div><b>Valor reservado na contratação</b><small>Turno mais a taxa de 5% da casa.</small></div></div>
+        <div class="etapa"><span class="ico"><svg><use href="#i-qr"/></svg></span><div><b>QR Code de saída</b><small>O freelancer registra o fim do turno.</small></div></div>
+        <div class="etapa"><span class="ico"><svg><use href="#i-pix"/></svg></span><div><b>Pix na chave do freelancer</b><small>Só para chave Pix do próprio freelancer, no CPF ou no CNPJ do MEI dele.</small></div></div>
+      </div>
+      <div class="aura-card" style="position:relative; overflow:hidden">
+        <i class="blob b1"></i><i class="blob b2"></i>
+        <div>
+          <h3>E se a saída não for registrada?</h3>
+          <p style="margin-top:12px">Ninguém fica sem resposta. As regras valem para os dois lados e aparecem antes do aceite.</p>
+        </div>
+        <div class="regras-pix">
+          <div><b>A casa confirma</b> o turno pelo app e o pagamento é liberado.</div>
+          <div><b>Sem resposta em 24h,</b> o pagamento é liberado.</div>
+          <div><b>Algo diferente do combinado?</b> Abrimos uma mediação com proposta de acordo e revisão de uma pessoa do time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section id="seguranca">
+  <div class="wrap">
+    <span class="eyebrow">Segurança e privacidade</span>
+    <h2 class="sec-title">Confiança se constrói com regra clara e dado protegido.</h2>
+    <p class="sec-lead">Seguimos a Lei Geral de Proteção de Dados (LGPD). Coletamos só o necessário e você controla o que é seu.</p>
+    <div class="seg-grid">
+      <div class="seg-item"><span class="ico ico-tinta"><svg><use href="#i-id"/></svg></span><h3>Identidade verificada</h3><p>Selfie e documento são conferidos por um parceiro especializado. A Staffy recebe só o resultado.</p></div>
+      <div class="seg-item"><span class="ico"><svg><use href="#i-pin"/></svg></span><h3>Localização só no turno</h3><p>Usada entre a entrada e a saída, com o seu consentimento. Fora do turno, nada é coletado.</p></div>
+      <div class="seg-item"><span class="ico"><svg><use href="#i-chat"/></svg></span><h3>Telefones ocultos</h3><p>Casa e freelancer conversam pelo chat do app, sem expor o número de ninguém.</p></div>
+      <div class="seg-item"><span class="ico"><svg><use href="#i-sos"/></svg></span><h3>Botão de emergência</h3><p>Durante o turno, um toque avisa o seu contato de confiança por SMS e abre um atendimento prioritário.</p></div>
+      <div class="seg-item"><span class="ico"><svg><use href="#i-star"/></svg></span><h3>Avaliações às cegas</h3><p>Aparecem quando os dois avaliam ou em 48 horas. Ninguém avalia com medo de retaliação.</p></div>
+      <div class="seg-item"><span class="ico"><svg><use href="#i-scale"/></svg></span><h3>Sem bloqueio automático</h3><p>A confiabilidade é só informativa. Ninguém é bloqueado ou escondido por ela, e há revisão humana a pedido.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMALIZAÇÃO -->
+<section id="formalizacao">
+  <div class="wrap">
+    <span class="eyebrow">Dentro da lei</span>
+    <h2 class="sec-title">Trabalho extra com nota, recolhimento e limite claro.</h2>
+    <p class="sec-lead">A formalização vem pronta no fluxo, para a casa e para o freelancer não terem surpresa com a contabilidade.</p>
+    <div class="formal">
+      <div class="card"><span class="ico ico-tinta"><svg><use href="#i-doc"/></svg></span><h3>Freelancer MEI</h3><p>Caminho padrão. Com a sua autorização, a NFS-e é emitida no emissor nacional. Avisamos quando você se aproxima do teto anual do MEI.</p></div>
+      <div class="card"><span class="ico"><svg><use href="#i-doc"/></svg></span><h3>Sem MEI</h3><p>O turno sai com RPA e as retenções previstas em lei. A casa recebe o relatório pronto para o eSocial e a EFD-Reinf.</p></div>
+      <div class="card"><span class="ico"><svg><use href="#i-cal"/></svg></span><h3>Presença frequente</h3><p>Com 8 turnos em 30 dias na mesma casa, os convites pausam até a casa formalizar o freelancer, como intermitente ou CLT. É uma pausa, nunca uma punição.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa -->
+<div class="faixa" aria-label="Funções e tipos de casa atendidos">
+  <div class="trilha" data-dir="-1"><span>Garçom</span><span>Bartender</span><span>Cozinha</span><span>Limpeza</span><span>Recepção</span><span>Eventos</span><span>Copa</span><span>Caixa</span></div>
+  <div class="trilha alt" data-dir="1"><span>Bares</span><span>Restaurantes</span><span>Buffets</span><span>Hotéis</span><span>Eventos</span><span>Casas de família</span><span>Cafés</span><span>Pizzarias</span></div>
+</div>
+
+<!-- PARA QUEM -->
+<section id="para-quem">
+  <div class="wrap">
+    <span class="eyebrow">Para quem</span>
+    <h2 class="sec-title">Feita para quem vive o dia a dia de bares, cozinhas e eventos.</h2>
+    <div class="quem">
+      <div class="card">
+        <span class="ico ico-tinta"><svg><use href="#i-store"/></svg></span>
+        <h3 style="font-size:22px; margin-top:18px">Casas</h3>
+        <p class="muted" style="margin-top:8px; font-size:15px">Precisa de alguém para hoje? Receba candidatos da região em minutos.</p>
+        <div class="chips"><span>Bares</span><span>Restaurantes</span><span>Buffets</span><span>Hotéis</span><span>Eventos</span><span>Casas de família</span></div>
+      </div>
+      <div class="card">
+        <span class="ico"><svg><use href="#i-user"/></svg></span>
+        <h3 style="font-size:22px; margin-top:18px">Freelancers</h3>
+        <p class="muted" style="margin-top:8px; font-size:15px">Renda no seu horário, perto de casa, com o valor visível antes de aceitar.</p>
+        <div class="chips"><span>Garçom</span><span>Bartender</span><span>Cozinha</span><span>Limpeza</span><span>Recepção</span><span>Eventos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section id="perguntas">
+  <div class="wrap">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2 class="sec-title">O que mais nos perguntam.</h2>
+    <div class="faq">
+      <details>
+        <summary>Quem define o valor do turno?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>A casa. A Staffy não fixa nem limita preço. O freelancer vê quanto vai receber antes de se candidatar e decide se aceita.</p></div>
+      </details>
+      <details>
+        <summary>Quanto custa usar a Staffy?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>Para a casa, a taxa é de 5% sobre o turno. Para o freelancer, não há taxa da Staffy: ele recebe o valor combinado, descontadas só as retenções previstas em lei quando não é MEI.</p></div>
+      </details>
+      <details>
+        <summary>A Staffy é a empregadora do freelancer?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>Não. A Staffy é uma plataforma de intermediação. O contrato de cada turno é entre a casa e o freelancer. Quando a presença vira frequente, o app orienta a casa a formalizar.</p></div>
+      </details>
+      <details>
+        <summary>Onde fica o dinheiro antes do pagamento?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>Na subconta da própria casa, num parceiro de pagamentos autorizado pelo Banco Central. A Staffy não guarda dinheiro em conta própria e recebe só a própria taxa.</p></div>
+      </details>
+      <details>
+        <summary>Posso cancelar um turno?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>Sim, até 3 horas antes do início, e os dois lados recebem um SMS. Para eventos, o cancelamento é gratuito até 24 horas antes do primeiro dia.</p></div>
+      </details>
+      <details>
+        <summary>O que acontece com os meus dados?<span class="mais"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+        <div class="corpo"><p>Usamos só o necessário para o serviço funcionar, com aceites separados e datados. No app, você pode ver, corrigir ou pedir a exclusão dos seus dados quando quiser.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contato">
+  <div class="wrap">
+    <div class="final">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+      <div>
+        <img src="assets/staffy-sorriso-branco.svg" alt="" width="88" height="47" style="margin-bottom:28px">
+        <h2>Comece pelo seu bairro.</h2>
+        <p>A Staffy chega bairro a bairro, para que casa e freelancer estejam sempre perto. Deixe seu contato e avisamos quando chegar na sua região.</p>
+      </div>
+      <div class="final-ctas">
+        <a class="btn btn-claro magnet" data-contato="casa" href="#contato">Sou uma casa e quero contratar <svg class="seta" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-vidro magnet" data-contato="freelancer" href="#contato">Sou freelancer e quero trabalhar <svg class="seta" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<a class="btn btn-azul flutuante" href="#contato" aria-hidden="true" tabindex="-1">Quero contratar <svg class="seta" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#topo" aria-label="Staffy, início">
+          <img class="azul" src="assets/staffy-logo-azul.svg" alt="Staffy" width="52" height="32">
+          <img class="branco" src="assets/staffy-logo-branco.svg" alt="Staffy" width="52" height="32">
+        </a>
+        <p class="muted" style="margin-top:16px; font-size:14px; max-width:300px">Trabalho extra perto de você, com regras claras para os dois lados.</p>
+      </div>
+      <div>
+        <h4>Staffy</h4>
+        <ul><li><a href="#quem-somos">Quem somos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#pagamento">Pagamento</a></li></ul>
+      </div>
+      <div>
+        <h4>Confiança</h4>
+        <ul><li><a href="#seguranca">Segurança</a></li><li><a href="#formalizacao">Dentro da lei</a></li><li><a href="#perguntas">Perguntas</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="#" data-pendente>Termos de uso</a></li><li><a href="#" data-pendente>Política de privacidade</a></li><li><a href="#" data-pendente>Encarregado de dados</a></li></ul>
+      </div>
+    </div>
+    <div class="aviso-legal">
+      <p>A Staffy é uma plataforma de intermediação. A contratação de cada turno é entre a casa e o freelancer. Os pagamentos são processados por parceiro autorizado pelo Banco Central; a Staffy não guarda dinheiro em conta própria.</p>
+      <p>© <span id="ano">2026</span> Staffy</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const root = document.documentElement;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Contato: preencha quando houver canal oficial (e-mail ou link de WhatsApp).
+  const CONTATO = { casa: "", freelancer: "" };
+  $$('[data-contato]').forEach(a => { const url = CONTATO[a.dataset.contato]; if (url) a.href = url; });
+  $('#ano').textContent = new Date().getFullYear();
+
+  // Menu do celular
+  const menuBtn = $('#menuBtn'), menu = $('#menu');
+  menuBtn.addEventListener('click', () => { const ab = menu.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded', ab); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => { menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', false); }));
+
+  // Segmentado com indicador que desliza
+  const tabs = $$('.seg [role=tab]'), ind = $('.seg .ind');
+  const segEl = $('.seg');
+  const moverInd = t => { const a = segEl.getBoundingClientRect(), b = t.getBoundingClientRect(); if (!b.width) return; ind.style.width = b.width + 'px'; ind.style.transform = `translateX(${b.left - a.left}px)`; ind.style.left = '0'; };
+  const ativa = () => tabs.find(t => t.getAttribute('aria-selected') === 'true');
+  moverInd(ativa()); new ResizeObserver(() => moverInd(ativa())).observe(segEl); addEventListener('load', () => moverInd(ativa()));
+  document.fonts && document.fonts.ready.then(() => moverInd(ativa()));
+  tabs.forEach(t => t.addEventListener('click', () => {
+    if (t === ativa()) return;
+    const sai = $('#' + ativa().getAttribute('aria-controls')), entra = $('#' + t.getAttribute('aria-controls'));
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    moverInd(t);
+    if (!window.gsap || reduz) { sai.hidden = true; entra.hidden = false; return; }
+    let feito = false;
+    const fim = () => {
+      if (feito) return; feito = true;
+      gsap.killTweensOf(sai.children); sai.hidden = true; gsap.set(sai.children, { clearProps: 'all' }); entra.hidden = false; entra.scrollLeft = 0;
+      gsap.fromTo(entra.children, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .06, ease: 'power3.out', overwrite: true, clearProps: 'transform' });
+    };
+    gsap.killTweensOf(sai.children);
+    gsap.to(sai.children, { y: -12, opacity: 0, duration: .2, stagger: .03, ease: 'power2.in', overwrite: true, onComplete: fim });
+    setTimeout(fim, 450);
+  }));
+
+
+  // Pontos dos carrosséis no celular
+  $$('.passos, .seg-grid, .formal').forEach(c => {
+    const p = document.createElement('div'); p.className = 'pontos'; p.setAttribute('aria-hidden', 'true');
+    c.after(p);
+    const desenha = () => { const n = c.children.length; p.innerHTML = '<i></i>'.repeat(n); p.hidden = c.hidden; marca(); };
+    const marca = () => { const w = c.children[0] ? c.children[0].offsetWidth + 10 : 1; const i = Math.round(c.scrollLeft / w); $$('i', p).forEach((d, k) => d.classList.toggle('on', k === i)); };
+    c.addEventListener('scroll', marca, { passive: true });
+    new MutationObserver(desenha).observe(c, { attributes: true, attributeFilter: ['hidden'] });
+    desenha();
+  });
+
+  // FAQ com altura suave
+  $$('.faq details').forEach(d => {
+    const sum = $('summary', d), corpo = $('.corpo', d);
+    sum.addEventListener('click', e => {
+      if (!window.gsap || reduz) return;
+      e.preventDefault();
+      if (d.open) gsap.to(corpo, { height: 0, opacity: 0, duration: .3, ease: 'power2.inOut', onComplete: () => { d.open = false; gsap.set(corpo, { clearProps: 'all' }); } });
+      else { d.open = true; gsap.from(corpo, { height: 0, opacity: 0, duration: .4, ease: 'power2.out', clearProps: 'all' }); }
+    });
+  });
+
+  // Cabeçalho some ao descer, volta ao subir; barra de progresso; CTA flutuante
+  const header = $('header'), barra = $('.progresso'), flut = $('.flutuante');
+  let ultimo = scrollY;
+  const aoRolar = () => {
+    const y = scrollY, max = root.scrollHeight - innerHeight;
+    barra.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    header.classList.toggle('oculto', y > 240 && y > ultimo && !menu.classList.contains('aberto'));
+    const fim = $('#contato').getBoundingClientRect().top < innerHeight;
+    flut.classList.toggle('on', y > innerHeight * .8 && !fim);
+    ultimo = y;
+  };
+  addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
+
+
+  // Celular: demonstração do app (rolagem, toques, troca de tela e notificações)
+  const telaApp = $('.tela-app'), frames = $$('iframe', telaApp), pills = $$('.etapas-app button');
+  const toque = $('.toque', telaApp), push = $('.push', telaApp);
+  window.gsap && gsap.set(push, { yPercent: -130 });
+  const pgs = frames.map((f, i) => { const d = document.createElement('div'); d.className = 'pg' + (i ? '' : ' on'); f.before(d); d.append(f); return d; });
+  let K = .65;
+  new ResizeObserver(() => { K = telaApp.clientWidth / 390; telaApp.style.setProperty('--k', K); }).observe(telaApp);
+
+  const doc = n => { try { return frames[n].contentDocument; } catch (e) { return null; } };
+  const el = (n, q) => { const d = doc(n); return d && d.querySelector(q); };
+  const prepara = n => {
+    const d = doc(n); if (!d || !d.head || d.__ok) return; d.__ok = 1;
+    const st = d.createElement('style');
+    st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}' +
+      '.camera .moldura{position:relative;overflow:hidden;transition:box-shadow .3s}' +
+      '.camera .moldura.ok{box-shadow:0 0 0 4px #17B26A}' +
+      '.scan{position:absolute;left:8%;right:8%;height:3px;border-radius:3px;background:#9FD8FF;box-shadow:0 0 18px 4px rgba(1,94,247,.7);animation:scan 1.6s ease-in-out infinite alternate}' +
+      '@keyframes scan{from{top:8%}to{top:90%}}';
+    d.head.append(st);
+    const m = d.querySelector('.camera .moldura'); if (m && !m.querySelector('.scan')) { const sc = d.createElement('span'); sc.className = 'scan'; m.append(sc); }
+  };
+  frames.forEach((f, i) => { f.addEventListener('load', () => prepara(i)); prepara(i); });
+
+  const scrollTo = (n, y) => { try { frames[n].contentWindow.scrollTo({ top: y, behavior: 'instant' }); } catch (e) {} };
+  const scrollY_ = n => { try { return frames[n].contentWindow.scrollY; } catch (e) { return 0; } };
+  const rolar = (n, y, dur) => { const p = { y: scrollY_(n) }; return gsap.to(p, { y, duration: dur, ease: 'power2.inOut', onUpdate: () => scrollTo(n, p.y) }); };
+
+  // Dedo que toca: acha o elemento dentro da tela e pressiona
+  const tocar = (n, q) => {
+    const alvo = el(n, q); if (!alvo) return gsap.timeline();
+    const r = alvo.getBoundingClientRect();
+    const x = (r.left + r.width / 2) * K, y = (r.top + Math.min(r.height / 2, 40)) * K;
+    alvo.style.transition = 'transform .18s ease';
+    return gsap.timeline()
+      .set(toque, { x, y: y + 40, scale: 1.4, opacity: 0 })
+      .to(toque, { y, opacity: 1, scale: 1, duration: .45, ease: 'power3.out' })
+      .to(toque, { scale: .78, duration: .12, ease: 'power2.in' })
+      .add(() => { alvo.style.transform = 'scale(.97)'; })
+      .fromTo($('i', toque), { scale: 1, opacity: .9 }, { scale: 2.4, opacity: 0, duration: .5, ease: 'power2.out' })
+      .to(toque, { scale: 1, duration: .15 }, '<')
+      .add(() => { alvo.style.transform = ''; }, '<.1')
+      .to(toque, { opacity: 0, scale: 1.3, duration: .3 }, '>-.1');
+  };
+
+  // Notificação que desce do topo da tela
+  const avisar = (titulo, texto) => gsap.timeline()
+    .add(() => { $('b', push).textContent = titulo; $('.push-txt span', push).textContent = texto; })
+    .fromTo(push, { yPercent: -130, opacity: 0, scale: .96 }, { yPercent: 0, opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' })
+    .to(push, { yPercent: -130, opacity: 0, duration: .45, ease: 'power2.in' }, '+=1.7');
+
+  let atual = 0, cenaTl = null;
+  const cenas = [
+    () => gsap.timeline()                                   // Início: rola até as vagas e toca na primeira
+      .add(rolar(0, 330, 1.5), .5)
+      .add(() => tocar(0, '.vaga'), 2.2)
+      .add(() => ir(1), 3.3),
+    () => gsap.timeline()                                   // Detalhe: lê o combinado e se candidata
+      .add(rolar(1, 280, 1.6), .5)
+      .add(() => tocar(1, '.cta-fixo .btn, .btn.acao'), 2.4)
+      .add(avisar('Vaga confirmada', 'Hoje, 18h, no Bistrô Sabor da Casa.'), 3)
+      .add(() => ir(2), 5.4),
+    () => gsap.timeline()                                   // Check-in: lê o QR Code
+      .add(() => { const m = el(2, '.camera .moldura'); m && m.classList.remove('ok'); }, 0)
+      .add(() => { const m = el(2, '.camera .moldura'); m && m.classList.add('ok'); const sc = el(2, '.scan'); sc && (sc.style.display = 'none'); }, 2.2)
+      .add(avisar('Entrada registrada', 'Às 17h58, pelo QR Code da casa.'), 2.4)
+      .add(() => ir(3), 5),
+    () => { const v = el(3, '.display'), ic = el(3, '.ib.ok'), c = { n: 0 };
+      return gsap.timeline()                                 // Pagamento: valor sobe até R$ 160,00
+        .add(ic ? gsap.fromTo(ic, { scale: 0, rotate: -45 }, { scale: 1, rotate: 0, duration: .7, ease: 'back.out(2.5)' }) : gsap.timeline(), .3)
+        .add(v ? gsap.to(c, { n: 160, duration: 1.4, ease: 'power3.out', onUpdate: () => { v.textContent = 'R$ ' + c.n.toFixed(2).replace('.', ','); } }) : gsap.timeline(), .4)
+        .add(avisar('R$ 160,00 no seu Pix', 'Enviado às 00h04 para a sua chave.'), 1.6)
+        .add(rolar(3, 240, 1.4), 3.6)
+        .add(() => ir(0), 5.8); }
+  ];
+
+  function marcar(n, dur) {
+    pills.forEach((b, i) => { b.setAttribute('aria-selected', i === n); gsap.set($('i', b), { scaleX: i < n ? 1 : 0 }); });
+    return gsap.fromTo($('i', pills[n]), { scaleX: 0 }, { scaleX: 1, duration: dur, ease: 'none' });
+  }
+  function trocar(de, para) {
+    const a = pgs[de], b = pgs[para];
+    if (de === para) return;
+    b.classList.add('on'); scrollTo(para, 0);
+    const volta = para < de;
+    gsap.set(b, { zIndex: 2 }); gsap.set(a, { zIndex: 1 });
+    if (volta) gsap.fromTo(b, { scale: .9, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'expo.out' });
+    else gsap.fromTo(b, { xPercent: 100, boxShadow: '-20px 0 40px rgba(4,20,60,.25)' }, { xPercent: 0, boxShadow: '0 0 0 rgba(0,0,0,0)', duration: .65, ease: 'expo.out' });
+    gsap.fromTo(a, { xPercent: 0, filter: 'brightness(1)' }, { xPercent: volta ? 0 : -28, opacity: volta ? 0 : 1, filter: 'brightness(.8)', duration: .65, ease: 'expo.out',
+      onComplete: () => { a.classList.remove('on'); gsap.set(a, { clearProps: 'all' }); scrollTo(de, 0); } });
+  }
+  function ir(n) {
+    cenaTl && cenaTl.kill();
+    gsap.killTweensOf([toque, push]); gsap.set([toque, push], { opacity: 0 });
+    const v = el(3, '.display'); if (v) v.textContent = 'R$ 160,00';
+    const sc = el(2, '.scan'); if (sc) sc.style.display = '';
+    trocar(atual, n); atual = n;
+    cenaTl = cenas[n]().delay(.5);
+    cenaTl.add(marcar(n, cenaTl.duration()), 0);
+    if (!heroVisivel) cenaTl.pause();
+  }
+  function rodar(n) {
+    if (!window.gsap || reduz) { pgs.forEach((p, i) => p.classList.toggle('on', i === n)); pills.forEach((b, i) => b.setAttribute('aria-selected', i === n)); atual = n; return; }
+    ir(n);
+  }
+  let heroVisivel = true;
+  new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting && !document.hidden; cenaTl && (heroVisivel ? cenaTl.resume() : cenaTl.pause()); }).observe(telaApp);
+  document.addEventListener('visibilitychange', () => { heroVisivel = !document.hidden; cenaTl && (heroVisivel ? cenaTl.resume() : cenaTl.pause()); });
+  pills.forEach((b, i) => b.addEventListener('click', () => rodar(i)));
+
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('pre'); root.classList.add('no-ind'); rodar(0); }
+  else {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    // Quebra títulos em palavras com máscara
+    const quebrar = el => {
+      const walk = n => [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.append(p); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const i = document.createElement('span'); i.textContent = p; w.append(i); frag.append(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) walk(c);
+      });
+      walk(el); return $$('.w > span', el);
+    };
+
+    // Contador que rola, como um odômetro
+    const odos = $$('.odo').map(el => {
+      const n = el.dataset.n; el.textContent = ''; el.setAttribute('aria-label', n);
+      return [...n].map(d => {
+        const col = document.createElement('span'); col.className = 'col'; col.setAttribute('aria-hidden', 'true');
+        for (let k = 0; k <= 10 + +d; k++) { const s = document.createElement('span'); s.textContent = k % 10; col.append(s); }
+        el.append(col); return { col, alvo: 10 + +d };
+      });
+    }).flat();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Entrada do hero
+      const palavras = quebrar($('.hero h1'));
+      gsap.set(palavras, { yPercent: 110 });
+      gsap.set('.hero [data-in]', { y: 24, opacity: 0 });
+      gsap.set('.hero-aura', { clipPath: 'inset(12% 12% 12% 12% round 48px)' });
+      gsap.set('.phone', { y: 120, rotateX: 18, opacity: 0 });
+      root.classList.remove('pre');
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('header', { y: -30, opacity: 0, duration: .6, clearProps: 'transform,opacity' })
+        .to('.hero-aura', { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.1, ease: 'expo.out' }, 0)
+        .to(palavras, { yPercent: 0, duration: .9, stagger: .045, ease: 'expo.out' }, .2)
+        .to('.hero .lead[data-in]', { y: 0, opacity: 1, duration: .7 }, .55)
+        .to('.hero-ctas[data-in]', { y: 0, opacity: 1, duration: .7 }, .7)
+        .to('.phone', { y: 0, rotateX: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, .35)
+        .from('.etapas-app button', { y: 20, opacity: 0, duration: .6, stagger: .06 }, .9)
+        .add(() => rodar(0), 1.2)
+        .add(() => gsap.to('.phone', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+
+      // Celular inclina com o mouse
+      const aura = $('.hero-aura'), phone = $('.phone');
+      const rx = gsap.quickTo(phone, 'rotateX', { duration: .6, ease: 'power3' }), ry = gsap.quickTo(phone, 'rotateY', { duration: .6, ease: 'power3' });
+      const mover = e => { const r = aura.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 14); rx(-((e.clientY - r.top) / r.height - .5) * 10); };
+      const sair = () => { rx(0); ry(0); };
+      if (matchMedia('(hover:hover)').matches) { aura.addEventListener('pointermove', mover); aura.addEventListener('pointerleave', sair); }
+
+
+      // Contadores
+      gsap.from('.fato', { y: 40, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.fatos', start: 'top 88%' } });
+      odos.forEach(({ col, alvo }, i) => gsap.fromTo(col, { yPercent: 0 }, { yPercent: -100 * alvo / (alvo + 1), duration: 1.8 + i * .2, ease: 'expo.out', scrollTrigger: { trigger: '.fatos', start: 'top 88%' },
+        onComplete: () => { const o = col.parentElement; if (!o.querySelector('.col:not(.fim)')) return; col.classList.add('fim'); if (!o.querySelector('.col:not(.fim)')) o.textContent = o.dataset.n; } }));
+
+      // Títulos de seção: palavras sobem da máscara
+      $$('section:not(.hero) .sec-title').forEach(h => {
+        const p = quebrar(h);
+        const st = { trigger: h, start: 'top 85%' };
+        gsap.from(p, { yPercent: 110, duration: .9, stagger: .03, ease: 'expo.out', scrollTrigger: st });
+        const sec = h.closest('section');
+        gsap.from([$('.eyebrow', sec), $('.sec-lead', sec)].filter(Boolean), { y: 20, opacity: 0, duration: .7, stagger: .15, ease: 'power3.out', scrollTrigger: st });
+      });
+
+      // Cartões entram em lote
+      const lote = '.papel > .card, .passos:not([hidden]) .passo, .seg-item, .formal .card, .quem .card, .faq details, .dinheiro > *';
+      gsap.set(lote, { y: 50, opacity: 0, scale: .97 });
+      ScrollTrigger.batch(lote, {
+        start: 'top 90%', once: true,
+        onEnter: els => gsap.to(els, { y: 0, opacity: 1, scale: 1, duration: .8, stagger: .08, ease: 'power3.out', clearProps: 'transform' })
+      });
+
+      // Marcas de sim/não aparecem em sequência
+      $$('.papel .lista').forEach(l => gsap.from($$('.chk', l), { scale: 0, rotate: -90, duration: .5, stagger: .08, ease: 'back.out(2.5)', scrollTrigger: { trigger: l, start: 'top 80%' } }));
+
+      // Pagamento: o trilho acende etapa por etapa conforme a rolagem
+      const etapas = $$('.etapa');
+      gsap.to('.trilho i', { scaleY: 1, ease: 'none', scrollTrigger: {
+        trigger: '.fluxo', start: 'top 70%', end: 'bottom 55%', scrub: .6,
+        onUpdate: self => etapas.forEach((e, i) => e.classList.toggle('ativa', self.progress >= i / (etapas.length - 1) - .02))
+      }});
+
+      // Faixas que correm (velocidade acompanha a rolagem)
+      const trilhas = $$('.trilha').map(t => {
+        t.innerHTML += t.innerHTML; $$('span', t).slice(t.children.length / 2).forEach(s => s.setAttribute('aria-hidden', 'true'));
+        const dir = +t.dataset.dir;
+        const tw = gsap.fromTo(t, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 40, ease: 'none', repeat: -1 });
+        return tw;
+      });
+      ScrollTrigger.create({ trigger: '.faixa', start: 'top bottom', end: 'bottom top', onUpdate: self => {
+        const v = Math.min(Math.abs(self.getVelocity()) / 300, 6);
+        trilhas.forEach(tw => gsap.to(tw, { timeScale: 1 + v, duration: .2, overwrite: true, onComplete: () => gsap.to(tw, { timeScale: 1, duration: 1 }) }));
+      }});
+
+      // CTA final: o bloco se abre como uma janela (máscara que expande)
+      gsap.fromTo('.final', { clipPath: 'inset(10% 8% 10% 8% round 64px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', ease: 'none', scrollTrigger: { trigger: '#contato', start: 'top 95%', end: 'top 45%', scrub: .5 } });
+      gsap.from('.final h2, .final p, .final-ctas, .final img', { y: 40, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.final', start: 'top 70%' } });
+
+      // Botões magnéticos
+      if (matchMedia('(hover:hover)').matches) $$('.magnet').forEach(b => {
+        const x = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
+        b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .35); });
+        b.addEventListener('pointerleave', () => { x(0); y(0); });
+      });
+
+      addEventListener('load', () => ScrollTrigger.refresh());
+    });
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      root.classList.remove('pre'); rodar(0);
+      odos.forEach(({ col, alvo }) => gsap.set(col, { yPercent: -100 * alvo / (alvo + 1) }));
+      $$('.etapa').forEach(e => e.classList.add('ativa')); gsap.set('.trilho i', { scaleY: 1 });
+    });
+  }
+}
+</script>
+</body>
+</html>
